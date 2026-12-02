@@ -82,17 +82,22 @@ paperaid/
     mobile/              Expo (later)
     api/                 Hono (Milestone 2)
   packages/
-    typescript-config/   shared tsconfig (base.json)
-    content/             guides + Zod schemas
-    ui-tokens/           theme (light/dark) tokens + logic now; grows into full design tokens later
-    ai/                  RAG assistant: Orama retrieval + LangChain/Claude generation
-    eslint-config/       shared lint rules
+    libs/                  shared application code
+      content/             guides + Zod schemas
+      ui-tokens/           design tokens: semantic color roles + theme (light/dark) logic
+      ai/                   RAG assistant: Orama retrieval + LangChain/Claude generation
+      app-config/           shared display name, app ID, URL scheme
+    tooling/               shared dev tooling, not shipped in any app
+      typescript-config/   shared tsconfig (base.json)
+      eslint-config/       shared lint rules
   .github/workflows/     CI
   .husky/                git hooks
   package.json
   pnpm-workspace.yaml
   turbo.json
 ```
+
+`packages/libs/*` holds code the apps depend on at runtime. `packages/tooling/*` holds config every workspace extends but nothing imports as a library — Turborepo requires a grouping directory like this to not itself contain a `package.json`.
 
 **Renaming later:** keep the display name, app ID and URL scheme in one shared config file. The Expo bundle ID (for example `com.yourname.paperaid`) cannot change after the first store release, so settle it before then.
 
@@ -164,7 +169,7 @@ New tools come in one at a time: web first on familiar ground, then mobile, then
 - [x] First CI run on `main` ([CI workflow](../.github/workflows/ci.yml): install, lint, typecheck, test, build)
 - [x] Branch protection on `main` — requires a PR and a passing `check` job; unblocked by open-sourcing the repo
 - [x] Shared ESLint config package
-- [ ] Design tokens package
+- [x] Design tokens package
 - [ ] Mobile app: Expo in `apps/mobile`
 - [ ] Write the first Berlin guides
 - [ ] i18n (English, German) and search

@@ -20,7 +20,7 @@ paperaid/
     content/             guides + Zod schemas
     ai/                  RAG assistant: Orama retrieval + LangChain/Claude generation
     typescript-config/   shared tsconfig base
-    ui-tokens/           theme tokens + logic (seed of future design tokens)
+    ui-tokens/           design tokens: semantic color roles + theme (light/dark) logic
 ```
 
 ## Getting started
