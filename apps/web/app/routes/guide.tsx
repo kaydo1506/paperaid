@@ -18,8 +18,8 @@ export function meta({ loaderData: guide }: Route.MetaArgs) {
 
 export default function Guide({ loaderData: guide }: Route.ComponentProps) {
   return (
-    <main className="container mx-auto max-w-2xl p-4 pt-16 text-gray-900 dark:text-gray-100">
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+    <main className="container mx-auto max-w-2xl p-4 pt-16">
+      <p className="text-sm text-foreground-caption">
         Last checked {guide.lastChecked} &middot;{" "}
         <a
           href={guide.officialSourceUrl}
@@ -32,25 +32,21 @@ export default function Guide({ loaderData: guide }: Route.ComponentProps) {
       </p>
 
       <h1 className="mt-2 text-3xl font-semibold">{guide.title.en}</h1>
-      <p className="mt-2 text-lg text-gray-600 dark:text-gray-300">
-        {guide.summary.en}
-      </p>
+      <p className="mt-2 text-lg text-foreground-body">{guide.summary.en}</p>
 
       <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
-            Cost
-          </dt>
+          <dt className="text-sm font-medium text-foreground-caption">Cost</dt>
           <dd>{guide.cost.en}</dd>
         </div>
         <div>
-          <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+          <dt className="text-sm font-medium text-foreground-caption">
             Timeline
           </dt>
           <dd>{guide.timeline.en}</dd>
         </div>
         <div>
-          <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+          <dt className="text-sm font-medium text-foreground-caption">
             Where to go
           </dt>
           <dd>{guide.whereToGo.en}</dd>
@@ -71,9 +67,7 @@ export default function Guide({ loaderData: guide }: Route.ComponentProps) {
             <p className="font-medium">
               {index + 1}. {step.title.en}
             </p>
-            <p className="text-gray-600 dark:text-gray-300">
-              {step.description.en}
-            </p>
+            <p className="text-foreground-body">{step.description.en}</p>
           </li>
         ))}
       </ol>

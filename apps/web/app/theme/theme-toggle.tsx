@@ -21,7 +21,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(next[theme])}
       aria-label={`Theme: ${labels[theme]}. Click to switch.`}
-      className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-600 hover:border-gray-400 dark:border-gray-800 dark:text-gray-300 dark:hover:border-gray-600"
+      className="rounded-full border border-border px-3 py-1 text-sm text-foreground-body hover:border-border-strong"
     >
       {mounted ? labels[theme] : "Theme"}
     </button>

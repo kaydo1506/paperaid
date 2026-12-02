@@ -1,16 +1,31 @@
 /*
- * Seed of the future design-tokens package. Scoped to just what
- * light/dark theming needs today. Add more semantic tokens here
- * (spacing, type scale, brand colors) as the real design-tokens
- * package grows; nothing elsewhere needs to change when it does.
+ * Design tokens: semantic color roles, mapped to Tailwind's own gray
+ * scale. These are intentionally the same shades the app already used
+ * inline (bg-white, text-gray-900, dark:text-gray-100, and so on) -
+ * this is a refactor of those repeated pairs into one named role each,
+ * not a new visual design. Swap the var(--color-gray-*) references
+ * for real brand colors once Figma exists, without touching callers.
+ *
+ * Declared inside @theme so Tailwind generates bg-background,
+ * text-foreground, border-border, etc. as real utility classes
+ * (see https://tailwindcss.com/docs/theme for why plain :root
+ * variables don't get this treatment).
  */
-:root {
-  --color-background: #ffffff;
-  --color-foreground: #030712;
+@theme {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-gray-900);
+  --color-foreground-body: var(--color-gray-600);
+  --color-foreground-caption: var(--color-gray-500);
+  --color-border: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-400);
 }
 
 :root[data-theme="dark"] {
-  --color-background: #030712;
-  --color-foreground: #f9fafb;
+  --color-background: var(--color-gray-950);
+  --color-foreground: var(--color-gray-100);
+  --color-foreground-body: var(--color-gray-300);
+  --color-foreground-caption: var(--color-gray-400);
+  --color-border: var(--color-gray-800);
+  --color-border-strong: var(--color-gray-600);
   color-scheme: dark;
 }
