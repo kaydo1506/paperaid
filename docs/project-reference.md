@@ -69,7 +69,7 @@ TypeScript everywhere. "Carries over" means I use it today; "Swap" replaces some
 
 **Not needed for Milestone 1:** ECharts, Tiptap, TanStack Table, dnd-kit, tus-js-client, react-joyride. On mobile, simple onboarding screens replace a product tour.
 
-**Watch:** check which Tailwind version NativeWind supports before upgrading from v3. Next.js is a fair alternative to React Router if job-market signal matters more.
+**Watch:** check which Tailwind version NativeWind supports before upgrading from v3. Next.js is a fair alternative to React Router if job-market signal matters more. ESLint is pinned to v9 until `eslint-plugin-react` adds v10 support (its peer range currently caps at 9.7); bump both once it does.
 
 ## Repo structure
 
@@ -86,7 +86,7 @@ paperaid/
     content/             guides + Zod schemas
     ui-tokens/           theme (light/dark) tokens + logic now; grows into full design tokens later
     ai/                  RAG assistant: Orama retrieval + LangChain/Claude generation
-    eslint-config/       shared lint rules (later)
+    eslint-config/       shared lint rules
   .github/workflows/     CI
   .husky/                git hooks
   package.json
@@ -163,7 +163,7 @@ New tools come in one at a time: web first on familiar ground, then mobile, then
 - [x] Git hooks: Husky, lint-staged, commitlint
 - [x] First CI run on `main` ([CI workflow](../.github/workflows/ci.yml): install, lint, typecheck, test, build)
 - [x] Branch protection on `main` — requires a PR and a passing `check` job; unblocked by open-sourcing the repo
-- [ ] Shared ESLint config package
+- [x] Shared ESLint config package
 - [ ] Design tokens package
 - [ ] Mobile app: Expo in `apps/mobile`
 - [ ] Write the first Berlin guides

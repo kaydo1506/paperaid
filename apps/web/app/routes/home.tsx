@@ -8,7 +8,7 @@ export async function loader() {
   return { guides: loadGuides() };
 }
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
   return [
     { title: appConfig.displayName },
     {
