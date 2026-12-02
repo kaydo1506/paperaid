@@ -57,7 +57,7 @@ export default function Guide({ loaderData: guide }: Route.ComponentProps) {
         </div>
       </dl>
 
-      <h2 className="mt-8 text-xl font-semibold">What you'll need</h2>
+      <h2 className="mt-8 text-xl font-semibold">What you&apos;ll need</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         {guide.requiredDocuments.map((document) => (
           <li key={document.en}>{document.en}</li>
