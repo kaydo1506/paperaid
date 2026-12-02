@@ -85,6 +85,7 @@ paperaid/
     typescript-config/   shared tsconfig (base.json)
     content/             guides + Zod schemas
     ui-tokens/           theme (light/dark) tokens + logic now; grows into full design tokens later
+    ai/                  RAG assistant: Orama retrieval + LangChain/Claude generation
     eslint-config/       shared lint rules (later)
   .github/workflows/     CI
   .husky/                git hooks
@@ -174,7 +175,7 @@ New tools come in one at a time: web first on familiar ground, then mobile, then
 - Accounts and synced progress
 - Reminders, like residence permit expiry
 - More cities and more languages
-- AI assistant using retrieval-augmented generation (RAG) over the guides, always answering from them and citing the official source
+- AI assistant using retrieval-augmented generation (RAG) over the guides, always answering from them and citing the official source (first retrieval + generation pass scaffolded in `packages/ai`; not yet wired into an app)
 
 ## Decision log
 
