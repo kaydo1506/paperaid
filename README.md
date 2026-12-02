@@ -18,6 +18,7 @@ paperaid/
   packages/
     app-config/          shared display name, app ID, URL scheme
     content/             guides + Zod schemas
+    ai/                  RAG assistant: Orama retrieval + LangChain/Claude generation
     typescript-config/   shared tsconfig base
     ui-tokens/           theme tokens + logic (seed of future design tokens)
 ```
